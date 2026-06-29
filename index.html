@@ -1,0 +1,725 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My EX 🤍</title>
+    <!-- استدعاء خطوط Google Fonts لإضفاء طابع رومانسي وأنيق -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght=700&family=Cairo:wght=400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- الإعدادات العامة والألوان الرومانسية --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c6 40%, #ff80a0 75%, #ff4d6d 100%);
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1200px;
+            position: relative;
+        }
+
+        /* --- تساقط القلوب المتحركة في الخلفية --- */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 75, 110, 0.6);
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 2px 5px rgba(255, 75, 110, 0.3));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.6) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- العنوان الرئيسي المتوهج مع تأثير النبض الرقيق --- */
+        .main-title {
+            font-family: 'Caveat', cursive, 'Cairo';
+            font-size: 3.8rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 
+                         0 0 20px rgba(255, 75, 110, 0.7),
+                         0 0 30px rgba(255, 75, 110, 0.5);
+            z-index: 10;
+            letter-spacing: 2px;
+            animation: titlePulse 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes titlePulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 75, 110, 0.6);
+            }
+            100% {
+                transform: scale(1.04);
+                text-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 35px rgba(255, 75, 110, 0.9), 0 0 45px rgba(255, 75, 110, 0.6);
+            }
+        }
+
+        /* --- الحاوية المركزية تفاعلية بالكامل --- */
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 440px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- تصميم الظرف ثلاثي الأبعاد المتقن --- */
+        .envelope-wrapper {
+            position: absolute;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-15px) scale(1.05) rotate(-1deg);
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #d90429;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* غطاء الظرف العلوي النازل */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #ef233c;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+        }
+
+        /* جيب الظرف الأمامي المقفل */
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #d90429;
+            border-right: 150px solid #d90429;
+            border-bottom: 110px solid #ef233c;
+            border-radius: 0 0 16px 16px;
+            z-index: 2;
+        }
+
+        /* القلب الذهبي المتوهج للإغلاق */
+        .heart {
+            position: absolute;
+            top: 95px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 42px;
+            z-index: 4;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+            user-select: none;
+        }
+
+        .envelope-wrapper:hover .heart {
+            transform: translate(-50%, -50%) scale(1.3);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+        }
+
+        /* انيميشن واقعي لفتح الظرف واختفائه */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open {
+            transform: translateY(180px) scale(0);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- مشغل الموسيقى الزجاجي Glassmorphism --- */
+        .music-card {
+            position: absolute;
+            width: 90%;
+            max-width: 360px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 28px;
+            padding: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transform: scale(0.3) translateY(-100px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .music-card.show {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* غلاف الأغنية الدائري مع انيميشن الدوران السلس */
+        .cover-wrapper {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, #ff4b6e, #ffffff);
+            box-shadow: 0 12px 28px rgba(255, 75, 110, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            animation: rotateCover 16s linear infinite;
+            animation-play-state: paused;
+            transition: transform 0.5s ease;
+        }
+
+        @keyframes rotateCover {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* بيانات الأغنية */
+        .song-details {
+            margin-bottom: 15px;
+        }
+
+        .song-details .song-title {
+            font-size: 1.4rem;
+            color: #4a0e17;
+            margin-bottom: 4px;
+            font-weight: 800;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .song-details .artist-name {
+            font-size: 0.95rem;
+            color: #72414b;
+            font-weight: 600;
+        }
+
+        /* شريط التمرير الزمني للأغنية */
+        .progress-area {
+            margin-bottom: 18px;
+        }
+
+        .progress-area input[type="range"] {
+            width: 100%;
+            height: 6px;
+            accent-color: #ff4b6e;
+            cursor: pointer;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.45);
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        .progress-area input[type="range"]:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .time-duration {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #4a0e17;
+            margin-top: 6px;
+            font-weight: bold;
+        }
+
+        /* أزرار المشغل المميزة والحديثة */
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 0 5px;
+            margin-bottom: 10px;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            font-size: 1.15rem;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.15);
+            background: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 4px 10px rgba(255, 75, 110, 0.15);
+        }
+
+        .play-btn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 22px rgba(255, 75, 110, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.12);
+            background: #ef233c;
+            box-shadow: 0 10px 25px rgba(255, 75, 110, 0.55);
+        }
+
+        /* شريط التحكم في الصوت */
+        .volume-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.35);
+            padding: 6px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        #volumeSlider {
+            width: 55px;
+            accent-color: #ff4b6e;
+            cursor: pointer;
+            height: 4px;
+        }
+
+        /* زر الطوارئ الاحتياطي الذكي */
+        .file-upload-fallback {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px dashed rgba(255, 255, 255, 0.6);
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #4a0e17;
+            cursor: pointer;
+            display: none; /* يظهر فقط في حال فشل المتصفح بتحميل الأغنية تلقائياً */
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .file-upload-fallback:hover {
+            background: rgba(255, 255, 255, 0.35);
+            border-style: solid;
+        }
+
+        /* رسالة توجيهية مرئية ناعمة بالأسفل */
+        .hint-text {
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin-top: 1rem;
+            text-align: center;
+            background: rgba(255, 75, 110, 0.25);
+            padding: 8px 18px;
+            border-radius: 24px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            animation: bounce 2s infinite;
+            z-index: 10;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        /* --- استجابة تامة مع الهواتف الذكية وأجهزة التابلت --- */
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.7rem;
+                margin-bottom: 0.8rem;
+            }
+            .envelope-wrapper {
+                width: 260px;
+                height: 170px;
+            }
+            .flap {
+                border-left-width: 130px;
+                border-right-width: 130px;
+                border-top-width: 95px;
+            }
+            .pocket {
+                border-left-width: 130px;
+                border-right-width: 130px;
+                border-bottom-width: 90px;
+            }
+            .heart {
+                top: 85px;
+                font-size: 34px;
+            }
+            .music-card {
+                width: 88%;
+                padding: 22px 18px;
+            }
+            .cover-wrapper {
+                width: 110px;
+                height: 110px;
+            }
+            .song-details .song-title {
+                font-size: 1.2rem;
+            }
+            .play-btn {
+                width: 52px;
+                height: 52px;
+                font-size: 1.25rem;
+            }
+            .control-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+            .volume-wrapper {
+                padding: 5px 8px;
+            }
+            #volumeSlider {
+                width: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- حاوية القلوب الطائرة المتساقطة في الخلفية -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- العنوان الرئيسي الأنيق -->
+    <h1 class="main-title">to my EX 🤍</h1>
+
+    <!-- الحاوية الأساسية للظرف التفاعلي والمشغل -->
+    <div class="container">
+        
+        <!-- الظرف الأحمر ثلاثي الأبعاد -->
+        <div class="envelope-wrapper" id="envelopeWrapper" title="انقر لفتح الرسالة 💌">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <!-- ستيكر القلب بوسط الظرف لفتحه -->
+                <div class="heart" id="heartBtn">❤️</div>
+            </div>
+        </div>
+
+        <!-- مشغل الموسيقى الزجاجي (يظهر بعد النقر على الظرف) -->
+        <div class="music-card hidden" id="musicCard">
+            <!-- غلاف الأغنية الدوار -->
+            <div class="cover-wrapper">
+                <img src="assets/images/cover.jpg" alt="Song Cover" class="music-cover" id="musicCover" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=600'">
+            </div>
+
+            <!-- معلومات وتفاصيل الأغنية المرفوعة -->
+            <div class="song-details">
+                <h2 class="song-title" id="displaySongTitle">أنت حبيبي 🤍</h2>
+                <p class="artist-name" id="displayArtistName">محمد حماقي</p>
+            </div>
+
+            <!-- 
+              🎵 اسم ملف الأغنية لتسهيل الاستبدال:
+              يمكنك استخدام ملف الأغنية المرفوع مباشرة "Hamaki - Enta Habibi _ حماقي - انت حبيبي(M4A_128K).m4a"
+              أو إعادة تسميته إلى "song.m4a" أو "song.mp3" ليكون الاسم بسيطاً جداً.
+            -->
+            <audio id="mainAudio" src="song.m4a" preload="auto"></audio>
+
+            <!-- شريط المسار والتحكم بالوقت -->
+            <div class="progress-area">
+                <input type="range" id="progressBar" min="0" max="100" value="0">
+                <div class="time-duration">
+                    <span id="currentTime">00:00</span>
+                    <span id="totalDuration">00:00</span>
+                </div>
+            </div>
+
+            <!-- أدوات التحكم والتشغيل التفاعلية -->
+            <div class="controls">
+                <button id="repeatBtn" class="control-btn" title="تكرار الأغنية تلقائياً">🔁</button>
+                <button id="playPauseBtn" class="play-btn" title="تشغيل الأغنية">▶</button>
+                
+                <div class="volume-wrapper">
+                    <button id="volumeBtn" class="control-btn" style="border:none; background:none; width:auto; height:auto; font-size:1.2rem;" title="كتم وتفعيل الصوت">🔊</button>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1" title="تعديل الصوت">
+                </div>
+            </div>
+
+            <!-- زر الاحتياط: يظهر فقط إذا فشل تحميل الأغنية من الخادم لإنقاذ الموقف -->
+            <label for="localFileSelector" id="fallbackLabel" class="file-upload-fallback" title="اضغط هنا إذا لم تعمل الأغنية تلقائياً لاختيارها من جهازك">
+                <span>📁</span> تشغيل الأغنية يدوياً من جهازك
+            </label>
+            <input type="file" id="localFileSelector" accept="audio/*" class="hidden" style="display:none;">
+        </div>
+
+    </div>
+
+    <!-- نص إرشادي لطيف للمستخدم للبدء -->
+    <div class="hint-text" id="hintText">اضغط على القلب الأحمر لفتح الظرف والاستماع للأغنية 💌</div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const envelopeWrapper = document.getElementById("envelopeWrapper");
+            const musicCard = document.getElementById("musicCard");
+            const mainAudio = document.getElementById("mainAudio");
+            const playPauseBtn = document.getElementById("playPauseBtn");
+            const repeatBtn = document.getElementById("repeatBtn");
+            const progressBar = document.getElementById("progressBar");
+            const currentTimeSpan = document.getElementById("currentTime");
+            const totalDurationSpan = document.getElementById("totalDuration");
+            const volumeSlider = document.getElementById("volumeSlider");
+            const volumeBtn = document.getElementById("volumeBtn");
+            const musicCover = document.getElementById("musicCover");
+            const heartsContainer = document.getElementById("heartsContainer");
+            const hintText = document.getElementById("hintText");
+            const localFileSelector = document.getElementById("localFileSelector");
+            const fallbackLabel = document.getElementById("fallbackLabel");
+            const displaySongTitle = document.getElementById("displaySongTitle");
+
+            let isPlaying = false;
+            let isRepeated = false;
+
+            // --- 1. فتح الظرف والتشغيل الفوري للموسيقى بضغطة واحدة ---
+            envelopeWrapper.addEventListener("click", () => {
+                envelopeWrapper.classList.add("open");
+                hintText.style.opacity = "0";
+                
+                // ⚡ تشغيل الموسيقى فوراً بمجرد الضغط لفتح الظرف!
+                playMusic();
+
+                setTimeout(() => {
+                    hintText.style.display = "none";
+                    musicCard.classList.remove("hidden");
+                    setTimeout(() => {
+                        musicCard.classList.add("show");
+                    }, 50);
+                }, 600);
+            });
+
+            // --- 2. إدارة مشغل الموسيقى وتفاعلاته ---
+
+            playPauseBtn.addEventListener("click", () => {
+                if (isPlaying) {
+                    pauseMusic();
+                } else {
+                    playMusic();
+                }
+            });
+
+            function playMusic() {
+                mainAudio.play().then(() => {
+                    isPlaying = true;
+                    playPauseBtn.textContent = "⏸";
+                    musicCover.style.animationPlayState = "running";
+                }).catch(err => {
+                    console.log("التحقق من ملف الأغنية أو إذن المتصفح:", err);
+                    // في حال كان الملف غير مرفوع على نفس المسار، يظهر زر الطوارئ
+                    fallbackLabel.style.display = "flex";
+                });
+            }
+
+            function pauseMusic() {
+                mainAudio.pause();
+                isPlaying = false;
+                playPauseBtn.textContent = "▶";
+                musicCover.style.animationPlayState = "paused";
+            }
+
+            // تكرار مستمر
+            repeatBtn.addEventListener("click", () => {
+                isRepeated = !isRepeated;
+                mainAudio.loop = isRepeated;
+                repeatBtn.style.opacity = isRepeated ? "1" : "0.5";
+                repeatBtn.style.background = isRepeated ? "rgba(255, 75, 110, 0.2)" : "rgba(255, 255, 255, 0.3)";
+            });
+
+            // تحديث شريط التقدم والعداد الزمني
+            mainAudio.addEventListener("timeupdate", () => {
+                if (mainAudio.duration) {
+                    const progressPercent = (mainAudio.currentTime / mainAudio.duration) * 100;
+                    progressBar.value = progressPercent;
+                    currentTimeSpan.textContent = formatTime(mainAudio.currentTime);
+                }
+            });
+
+            // تحديث المدة الكلية فور التحميل
+            mainAudio.addEventListener("loadedmetadata", () => {
+                totalDurationSpan.textContent = formatTime(mainAudio.duration);
+            });
+
+            // إظهار زر الطوارئ الاحتياطي فقط عند حدوث خطأ تحميل
+            mainAudio.addEventListener("error", () => {
+                fallbackLabel.style.display = "flex";
+            });
+
+            // تغيير التوقيت بالسحب
+            progressBar.addEventListener("input", () => {
+                if (mainAudio.duration) {
+                    const dragTime = (progressBar.value / 100) * mainAudio.duration;
+                    mainAudio.currentTime = dragTime;
+                }
+            });
+
+            // انتهاء الأغنية تلقائياً
+            mainAudio.addEventListener("ended", () => {
+                if (!isRepeated) {
+                    pauseMusic();
+                    progressBar.value = 0;
+                    currentTimeSpan.textContent = "00:00";
+                }
+            });
+
+            // التحكم بمستوى الصوت
+            volumeSlider.addEventListener("input", (e) => {
+                mainAudio.volume = e.target.value;
+                updateVolumeIcon(mainAudio.volume);
+            });
+
+            // كتم تفعيل الصوت
+            volumeBtn.addEventListener("click", () => {
+                if (mainAudio.volume > 0) {
+                    mainAudio.volume = 0;
+                    volumeSlider.value = 0;
+                    volumeBtn.textContent = "🔇";
+                } else {
+                    mainAudio.volume = 1;
+                    volumeSlider.value = 1;
+                    volumeBtn.textContent = "🔊";
+                }
+            });
+
+            function updateVolumeIcon(volume) {
+                if (volume === 0) {
+                    volumeBtn.textContent = "🔇";
+                } else if (volume < 0.5) {
+                    volumeBtn.textContent = "🔉";
+                } else {
+                    volumeBtn.textContent = "🔊";
+                }
+            }
+
+            // معالجة اختيار الملف يدوياً عند الضرورة
+            localFileSelector.addEventListener("change", (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const fileURL = URL.createObjectURL(file);
+                    mainAudio.src = fileURL;
+                    
+                    let cleanName = file.name.replace(/\.[^/.]+$/, "");
+                    if(cleanName.length > 25) cleanName = cleanName.substring(0, 22) + "...";
+                    displaySongTitle.textContent = cleanName;
+                    
+                    setTimeout(() => {
+                        playMusic();
+                    }, 200);
+                }
+            });
+
+            // تنسيق الوقت
+            function formatTime(seconds) {
+                if (isNaN(seconds)) return "00:00";
+                let min = Math.floor(seconds / 60);
+                let sec = Math.floor(seconds % 60);
+                if (sec < 10) sec = `0${sec}`;
+                if (min < 10) min = `0${min}`;
+                return `${min}:${sec}`;
+            }
+
+            // --- 3. تساقط القلوب بالخلفية ---
+            function spawnHeart() {
+                const heart = document.createElement("div");
+                heart.classList.add("floating-heart");
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+                heart.style.fontSize = Math.random() * 18 + 12 + "px";
+                heart.style.opacity = Math.random() * 0.5 + 0.5;
+                
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+            }
+
+            setInterval(spawnHeart, 450);
+        });
+    </script>
+</body>
+</html>
+
+
